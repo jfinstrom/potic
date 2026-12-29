@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d12"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.45"/>
+  <rect x="36" y="36" width="1128" height="558" rx="12" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <!-- Top Bar -->
+  <rect x="36" y="36" width="1128" height="64" rx="12" fill="#0f172a"/>
+  <rect x="36" y="88" width="1128" height="12" fill="#0f172a"/>
+  <line x1="36" y1="100" x2="1164" y2="100" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="64" y="54" width="12" height="28" rx="2" fill="#f59e0b"/>
+  <text x="88" y="75" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="2">PTIC TERMINAL // 中国茶叶综合指数</text>
+  <text id="og-date" x="1132" y="74" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">UPDATED 2026-12-29 UTC</text>
+
+  <!-- Main Heading -->
+  <text x="68" y="168" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="3">PRICE OF TEA IN CHINA COMPOSITE INDEX</text>
+  <text id="og-price-usd" x="68" y="256" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="84" font-weight="700">$201.19 / kg</text>
+  <text id="og-price-cny" x="68" y="302" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28">¥1,342.46 / kg CNY</text>
+  <text id="og-delta" x="420" y="302" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700">▼ -0.08% (24H)</text>
+
+  <!-- Decorative Sparkline Chart -->
+  <path d="M 68 470 L 160 452 L 250 460 L 340 420 L 430 434 L 520 398 L 610 412 L 700 375 L 790 388 L 880 350 L 970 362 L 1060 326 L 1128 338 L 1128 490 L 68 490 Z" fill="url(#area)"/>
+  <path d="M 68 470 L 160 452 L 250 460 L 340 420 L 430 434 L 520 398 L 610 412 L 700 375 L 790 388 L 880 350 L 970 362 L 1060 326 L 1128 338" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1128" cy="338" r="8" fill="#10b981"/>
+
+  <!-- Bottom Punchline Bar -->
+  <rect x="64" y="510" width="1072" height="58" rx="6" fill="#1f1708" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="88" y="546" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="600">CORRELATION WITH THEIR OFF-TOPIC POINT: r = 0.0000  |  VERDICT: UNRELATED</text>
+</svg>

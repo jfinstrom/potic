@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-convention="us">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTIC Terminal — Price of Tea in China</title>
+  <meta name="description" content="Today&#x27;s Price of Tea in China (PTIC): $201.19/kg (¥1,342.46/kg, -0.08% 24h) as of 2026-12-29. Live daily Chinese tea varieties by weight — drop this link whenever someone posts off-topic nonsense." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PTIC Terminal — Price of Tea in China" />
+  <meta property="og:description" content="Today&#x27;s Price of Tea in China (PTIC): $201.19/kg (¥1,342.46/kg, -0.08% 24h) as of 2026-12-29. Live daily Chinese tea varieties by weight — drop this link whenever someone posts off-topic nonsense." />
+  <meta property="og:image" content="assets/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PTIC Terminal — Price of Tea in China" />
+  <meta name="twitter:description" content="Today&#x27;s Price of Tea in China (PTIC): $201.19/kg (¥1,342.46/kg, -0.08% 24h) as of 2026-12-29. Live daily Chinese tea varieties by weight — drop this link whenever someone posts off-topic nonsense." />
+  <meta name="twitter:image" content="assets/og-card.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Institutional Status Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="./" class="brand-link" aria-label="PTIC Terminal Home">
+          <span class="brand-mark" aria-hidden="true">茶</span>
+          <div class="brand-text">
+            <span class="brand-title">PTIC <span class="brand-accent">TERMINAL</span></span>
+            <span class="brand-sub">Price of Tea in China Exchange</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="status-cluster">
+        <span class="status-badge" title="Daily updated China tea spot index">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>SHANGHAI / HANGZHOU DESK: <strong id="market-status-text">LIVE</strong></span>
+        </span>
+        <span class="updated-stamp mono" id="last-updated-stamp">Loading feed…</span>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="ctrl-btn" id="btn-convention" title="Toggle Western (Green Up) vs Shanghai Stock Exchange (Red Up) colors">
+          <span class="conv-swatch up" aria-hidden="true"></span>
+          <span id="convention-label">US ▲/▼</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-theme" title="Switch between Dark Terminal and Light Financial Broadsheet">
+          <span id="theme-label">☀ Broadsheet</span>
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn-accent" id="btn-methodology">
+          Methodology
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrolling Financial Ticker Tape -->
+    <div class="ticker-wrap" aria-label="Live tea price ticker tape">
+      <div class="ticker-track mono" id="ticker-track">
+        <span class="ticker-item">Loading Chinese tea exchange quotes…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Deep-Link Relevance Audit Banner (visible when ?topic=... or ?tangent=... or activated) -->
+    <section class="audit-banner hidden" id="audit-banner" role="alert" aria-live="polite">
+      <div class="audit-header">
+        <div class="audit-header-left">
+          <span class="audit-badge">EXCHANGE COMPLIANCE ALERT</span>
+          <span class="audit-sub">RELEVANCE AUDIT // CASE #<span id="audit-case-id">0000</span></span>
+        </div>
+        <div class="audit-header-actions">
+          <button type="button" class="audit-btn" id="btn-audit-copy">Copy Comeback</button>
+          <button type="button" class="audit-btn audit-btn-ghost" id="btn-audit-close" aria-label="Dismiss relevance audit banner">Dismiss</button>
+        </div>
+      </div>
+
+      <div class="audit-metrics">
+        <div class="audit-metric">
+          <span class="audit-metric-label">Discussion Topic</span>
+          <span class="audit-metric-value" id="audit-topic">—</span>
+        </div>
+        <div class="audit-metric">
+          <span class="audit-metric-label">Submitted Tangent</span>
+          <span class="audit-metric-value" id="audit-tangent">—</span>
+        </div>
+        <div class="audit-metric">
+          <span class="audit-metric-label">Pearson Correlation (r)</span>
+          <span class="audit-metric-value mono audit-zero">0.0000</span>
+        </div>
+        <div class="audit-metric">
+          <span class="audit-metric-label">Compliance Verdict</span>
+          <span class="audit-metric-value audit-verdict">UNCORRELATED NONSENSE</span>
+        </div>
+      </div>
+
+      <p class="audit-punchline" id="audit-punchline">
+        Tea in China is currently loading. Still unclear what that has to do with anything.
+      </p>
+    </section>
+
+    <!-- Data Load Error Fallback Banner -->
+    <div class="error-banner hidden" id="error-banner" role="alert"></div>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace">
+      <!-- Primary Column -->
+      <div class="primary-col">
+        <!-- Global Unit & Currency Controls -->
+        <section class="controls-bar card" aria-label="Weight unit and currency selectors">
+          <div class="control-group">
+            <span class="control-label">Weight Unit</span>
+            <div class="segmented" id="unit-selector" role="group" aria-label="Select weight unit"></div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Currency</span>
+            <div class="segmented" id="currency-selector" role="group" aria-label="Select currency"></div>
+          </div>
+        </section>
+
+        <!-- Hero Benchmark Quote + Interactive Chart -->
+        <section class="hero-card card" aria-label="Selected tea benchmark chart">
+          <div class="hero-top">
+            <div class="hero-identity">
+              <div class="hero-ticker-row">
+                <span class="ticker-pill mono" id="hero-ticker">PTIC</span>
+                <span class="category-pill" id="hero-category">Index</span>
+                <span class="origin-text" id="hero-origin">National Benchmark (8 Varieties)</span>
+              </div>
+              <h1 class="hero-name">
+                <span id="hero-name-en">Price of Tea in China Composite</span>
+                <span class="hero-name-cn" id="hero-name-cn">中国茶叶综合指数</span>
+              </h1>
+              <p class="hero-desc" id="hero-desc">
+                Weighted composite benchmark across 8 Chinese tea varieties.
+              </p>
+            </div>
+
+            <div class="hero-quote">
+              <div class="hero-price-row">
+                <span class="hero-price mono" id="hero-price">—</span>
+                <span class="hero-unit mono" id="hero-unit">/ kg</span>
+              </div>
+              <div class="hero-delta-row">
+                <span class="delta-badge mono" id="hero-delta">0.00%</span>
+                <span class="hero-cross mono" id="hero-cross">—</span>
+              </div>
+              <button type="button" class="cite-btn" id="btn-hero-cite">
+                Cite This Tea ↗
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-toolbar">
+            <div class="timeframe-group segmented" id="timeframe-selector" role="group" aria-label="Chart timeframe">
+              <button type="button" class="seg-btn" data-tf="7">7D</button>
+              <button type="button" class="seg-btn active" data-tf="30">30D</button>
+              <button type="button" class="seg-btn" data-tf="90">90D</button>
+              <button type="button" class="seg-btn" data-tf="all">ALL</button>
+            </div>
+            <div class="chart-legend mono" id="chart-legend">
+              <span id="chart-hover-readout">Hover chart to inspect historical spot price</span>
+            </div>
+          </div>
+
+          <div class="chart-container" id="chart-container">
+            <canvas id="price-chart" aria-label="Interactive tea price history chart"></canvas>
+            <div class="chart-tooltip mono hidden" id="chart-tooltip"></div>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-cell">
+              <span class="stat-label">24H Change</span>
+              <span class="stat-value mono" id="stat-1d">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">7D Change</span>
+              <span class="stat-value mono" id="stat-7d">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">30D Change</span>
+              <span class="stat-value mono" id="stat-30d">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Period High</span>
+              <span class="stat-value mono" id="stat-high">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Period Low</span>
+              <span class="stat-value mono" id="stat-low">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Basket Source</span>
+              <span class="stat-value mono" id="stat-source">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chinese Tea Market Watchlist Table -->
+        <section class="table-card card" aria-label="Chinese tea varieties market watchlist">
+          <div class="card-header">
+            <div>
+              <h2 class="section-title">Chinese Tea Varieties Watchlist</h2>
+              <p class="section-sub">Click any row to load its historical chart and weight matrix.</p>
+            </div>
+            <div class="filter-pills" id="category-filters" role="group" aria-label="Filter varieties by tea category">
+              <button type="button" class="filter-btn active" data-cat="All">All</button>
+              <button type="button" class="filter-btn" data-cat="Green">Green</button>
+              <button type="button" class="filter-btn" data-cat="Pu-erh">Pu-erh</button>
+              <button type="button" class="filter-btn" data-cat="Oolong">Oolong</button>
+              <button type="button" class="filter-btn" data-cat="White">White</button>
+              <button type="button" class="filter-btn" data-cat="Black">Black</button>
+              <button type="button" class="filter-btn" data-cat="Scented">Scented</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="market-table" id="market-table">
+              <thead>
+                <tr>
+                  <th data-sort="ticker" class="sortable">Ticker</th>
+                  <th data-sort="name" class="sortable">Variety</th>
+                  <th data-sort="category" class="sortable hide-sm">Origin / Type</th>
+                  <th data-sort="price_usd_kg" class="sortable num">Spot (<span id="th-unit-label">kg</span>)</th>
+                  <th data-sort="price_cny_kg" class="sortable num hide-md">CNY / kg</th>
+                  <th data-sort="change_1d_pct" class="sortable num">24H %</th>
+                  <th class="hide-sm">30D Trend</th>
+                  <th class="hide-md">Source</th>
+                </tr>
+              </thead>
+              <tbody id="market-tbody">
+                <tr>
+                  <td colspan="8" class="table-empty mono">Loading tea market feed…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar-col">
+        <!-- Comeback Generator -->
+        <section class="card comeback-card" id="comeback-card" aria-label="Cite this in an argument comeback generator">
+          <div class="sidebar-card-head">
+            <span class="sidebar-kicker">UTILITY // ARGUMENT RESOLUTION</span>
+            <h2 class="section-title">Cite This in an Argument</h2>
+            <p class="section-sub">Generate a deadpan citation when someone derails a thread.</p>
+          </div>
+
+          <div class="preset-row" aria-label="Quick example presets">
+            <button type="button" class="preset-chip" data-topic="fish" data-tangent="motorcycles">Fish vs. Motorcycles</button>
+            <button type="button" class="preset-chip" data-topic="tax policy" data-tangent="their sourdough starter">Taxes vs. Sourdough</button>
+            <button type="button" class="preset-chip" data-topic="printer drivers" data-tangent="ancient Rome">Tech vs. Rome</button>
+            <button type="button" class="preset-chip" data-topic="" data-tangent="">Just the Price</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">What was the thread about?</span>
+              <input type="text" id="input-topic" maxlength="80" placeholder="e.g., fish" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span class="field-label">What nonsense did they bring up?</span>
+              <input type="text" id="input-tangent" maxlength="80" placeholder="e.g., motorcycles" autocomplete="off" />
+            </label>
+            <div class="field-row-2">
+              <label class="field">
+                <span class="field-label">Tea Variety</span>
+                <select id="select-variety"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">Citation Tone</span>
+                <select id="select-tone">
+                  <option value="deadpan">Deadpan</option>
+                  <option value="specific">Specific Variety</option>
+                  <option value="analyst">Financial Analyst</option>
+                  <option value="jin">Traditional Jin (斤)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="quote-preview-box">
+            <span class="preview-label mono">LIVE REPLY PREVIEW</span>
+            <p class="quote-preview-text" id="comeback-preview"></p>
+          </div>
+
+          <div class="copy-actions">
+            <button type="button" class="action-btn action-primary" id="btn-copy-reply">Copy Reply Text</button>
+            <button type="button" class="action-btn" id="btn-copy-link">Copy Shareable Link</button>
+            <button type="button" class="action-btn" id="btn-copy-markdown">Copy Markdown</button>
+          </div>
+          <p class="copy-hint mono">Clicking “Copy Shareable Link” also activates the top audit banner so you can preview what they’ll see.</p>
+        </section>
+
+        <!-- Dynamic Market Wire -->
+        <section class="card wire-card" aria-label="PTIC Market Wire deadpan headlines">
+          <div class="sidebar-card-head">
+            <span class="sidebar-kicker">PTIC WIRE // MARKET COMMENTARY</span>
+            <h2 class="section-title">Latest Dispatches</h2>
+          </div>
+          <ul class="wire-list" id="wire-list"></ul>
+        </section>
+
+        <!-- Quick Weight Conversion Matrix -->
+        <section class="card matrix-card" aria-label="Weight conversion matrix">
+          <div class="sidebar-card-head">
+            <span class="sidebar-kicker">CONVERSION DESK</span>
+            <h2 class="section-title">Weight Matrix — <span class="mono" id="matrix-ticker">PTIC</span></h2>
+          </div>
+          <table class="matrix-table mono">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th class="num">Weight</th>
+                <th class="num" id="matrix-currency-head">Price</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong class="mono">PTIC TERMINAL</strong> · Price of Tea in China Exchange ·
+        <span id="footer-fx-info" class="mono">FX loading…</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="btn-footer-methodology">Data &amp; Methodology</button>
+        <span aria-hidden="true">·</span>
+        <span>Updated daily at 01:00 UTC (09:00 CST)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Methodology Modal -->
+  <div class="modal-backdrop hidden" id="methodology-modal" role="dialog" aria-modal="true" aria-labelledby="methodology-title">
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span class="sidebar-kicker">EXCHANGE DOCUMENTATION</span>
+          <h2 id="methodology-title" class="section-title">Methodology &amp; Transparency</h2>
+        </div>
+        <button type="button" class="audit-btn audit-btn-ghost" id="btn-modal-close" aria-label="Close methodology modal">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>PTIC (Price of Tea in China)</strong> is a tongue-in-cheek internet reference backed by
+          <strong>real daily foreign exchange rates</strong> and <strong>real Chinese tea export catalog pricing</strong>.
+          It is not investment advice, a futures exchange, or proof that motorcycles relate to fish.
+        </p>
+        <h3>1. Tea Spot Basket</h3>
+        <p>
+          Once daily at <code>01:00 UTC</code> (09:00 AM China Standard Time), our GitHub Action fetches public
+          collection JSON endpoints from direct-from-China tea exporters (<code>yunnansourcing.com</code>).
+          Samplers, teaware, and accessories are excluded. <strong>Net tea weight</strong> is parsed strictly from
+          variant/product titles (never Shopify’s shipping weight field). Prices are normalized to USD/kg, sanity-bounded
+          between $15/kg and $3,000/kg, and aggregated per variety using a 20%–80% trimmed mean across product medians.
+        </p>
+        <h3>2. Foreign Exchange Conversion</h3>
+        <p>
+          Daily <code>USD → CNY, EUR, GBP, JPY</code> rates are pulled from the open-source
+          <strong>Frankfurter API</strong> (central bank reference rates), with jsDelivr currency-api CDN and
+          last-cached rate fallbacks.
+        </p>
+        <h3>3. Composite Index Weighting</h3>
+        <p>
+          <code>PTIC</code> weights the 8 Chinese tea benchmarks by approximate market salience:
+          West Lake Longjing (18%), Yunnan Raw Pu-erh (16%), Yunnan Ripe Pu-erh (13%), Anxi Tieguanyin (13%),
+          Wuyi Da Hong Pao (11%), Fuding Silver Needle (11%), Yunnan Dian Hong (10%), and Fuzhou Jasmine Pearls (8%).
+        </p>
+        <h3>4. Fallback &amp; Historical Baseline</h3>
+        <p>
+          If an upstream tea collection is temporarily unreachable, the updater retains that variety’s last known
+          CNY/kg spot price adjusted to today’s live FX rate and tags it accordingly. The initial 90-day chart includes
+          an 89-day deterministic baseline converging smoothly onto day one’s real live spot prices
+          (flagged <code>"seeded": true</code> in <code>data/history.json</code>); every subsequent day records live captures.
+        </p>
+        <div class="modal-live-summary mono" id="modal-live-summary"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast mono hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

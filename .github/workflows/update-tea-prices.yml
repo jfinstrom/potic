@@ -1,0 +1,37 @@
+name: Update Price of Tea in China
+
+on:
+  schedule:
+    # 01:00 UTC daily = 09:00 AM China Standard Time (UTC+8)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch daily FX & Chinese tea prices
+        run: python scripts/update_prices.py
+
+      - name: Commit and push updated data
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/history.json index.html assets/og-card.svg
+          git commit -m "chore(data): update daily China tea prices ($(date -u +%Y-%m-%d))"
+          git push

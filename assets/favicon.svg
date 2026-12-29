@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0b0f14"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <path d="M14 44 L26 32 L35 38 L50 18" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="18" r="4" fill="#10b981"/>
+  <text x="11" y="24" fill="#f59e0b" font-family="monospace" font-size="14" font-weight="700">茶</text>
+</svg>

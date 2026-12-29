@@ -1,0 +1,1442 @@
+[
+  {
+    "date": "2026-10-01",
+    "fx_cny": 6.673,
+    "prices_usd_kg": {
+      "XHLJ": 209.25,
+      "YNPS": 299.3,
+      "YNPR": 209.3,
+      "AXTG": 127.54,
+      "WYDH": 271.41,
+      "FDBH": 141.0,
+      "DNHG": 166.47,
+      "MLHC": 123.0,
+      "PTIC": 201.19
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-02",
+    "fx_cny": 6.6706,
+    "prices_usd_kg": {
+      "XHLJ": 209.67,
+      "YNPS": 296.39,
+      "YNPR": 208.32,
+      "AXTG": 129.1,
+      "WYDH": 274.87,
+      "FDBH": 137.8,
+      "DNHG": 167.38,
+      "MLHC": 122.32,
+      "PTIC": 200.94
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-03",
+    "fx_cny": 6.6799,
+    "prices_usd_kg": {
+      "XHLJ": 210.34,
+      "YNPS": 304.23,
+      "YNPR": 205.65,
+      "AXTG": 128.45,
+      "WYDH": 273.74,
+      "FDBH": 139.58,
+      "DNHG": 166.86,
+      "MLHC": 123.34,
+      "PTIC": 201.99
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-04",
+    "fx_cny": 6.6922,
+    "prices_usd_kg": {
+      "XHLJ": 210.74,
+      "YNPS": 299.08,
+      "YNPR": 205.45,
+      "AXTG": 128.87,
+      "WYDH": 272.98,
+      "FDBH": 137.31,
+      "DNHG": 164.82,
+      "MLHC": 125.01,
+      "PTIC": 200.86
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-05",
+    "fx_cny": 6.669,
+    "prices_usd_kg": {
+      "XHLJ": 211.03,
+      "YNPS": 296.61,
+      "YNPR": 206.06,
+      "AXTG": 128.54,
+      "WYDH": 271.01,
+      "FDBH": 138.15,
+      "DNHG": 163.72,
+      "MLHC": 125.7,
+      "PTIC": 200.38
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-06",
+    "fx_cny": 6.6661,
+    "prices_usd_kg": {
+      "XHLJ": 209.27,
+      "YNPS": 299.21,
+      "YNPR": 210.44,
+      "AXTG": 129.37,
+      "WYDH": 284.66,
+      "FDBH": 137.12,
+      "DNHG": 159.99,
+      "MLHC": 125.1,
+      "PTIC": 202.12
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-07",
+    "fx_cny": 6.6779,
+    "prices_usd_kg": {
+      "XHLJ": 207.07,
+      "YNPS": 305.51,
+      "YNPR": 208.57,
+      "AXTG": 129.91,
+      "WYDH": 283.64,
+      "FDBH": 137.56,
+      "DNHG": 159.84,
+      "MLHC": 125.13,
+      "PTIC": 202.48
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-08",
+    "fx_cny": 6.6866,
+    "prices_usd_kg": {
+      "XHLJ": 206.65,
+      "YNPS": 311.59,
+      "YNPR": 211.73,
+      "AXTG": 130.21,
+      "WYDH": 277.73,
+      "FDBH": 141.21,
+      "DNHG": 163.54,
+      "MLHC": 124.82,
+      "PTIC": 203.93
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-09",
+    "fx_cny": 6.6815,
+    "prices_usd_kg": {
+      "XHLJ": 206.74,
+      "YNPS": 311.22,
+      "YNPR": 211.98,
+      "AXTG": 128.89,
+      "WYDH": 274.77,
+      "FDBH": 142.28,
+      "DNHG": 163.12,
+      "MLHC": 124.95,
+      "PTIC": 203.5
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-10",
+    "fx_cny": 6.6694,
+    "prices_usd_kg": {
+      "XHLJ": 208.93,
+      "YNPS": 311.14,
+      "YNPR": 213.26,
+      "AXTG": 128.99,
+      "WYDH": 273.85,
+      "FDBH": 141.03,
+      "DNHG": 164.84,
+      "MLHC": 126.55,
+      "PTIC": 204.13
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-11",
+    "fx_cny": 6.6778,
+    "prices_usd_kg": {
+      "XHLJ": 209.18,
+      "YNPS": 307.46,
+      "YNPR": 210.92,
+      "AXTG": 131.62,
+      "WYDH": 270.48,
+      "FDBH": 137.76,
+      "DNHG": 165.46,
+      "MLHC": 126.77,
+      "PTIC": 202.97
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-12",
+    "fx_cny": 6.6809,
+    "prices_usd_kg": {
+      "XHLJ": 213.97,
+      "YNPS": 305.62,
+      "YNPR": 210.2,
+      "AXTG": 131.76,
+      "WYDH": 274.61,
+      "FDBH": 138.99,
+      "DNHG": 163.09,
+      "MLHC": 126.4,
+      "PTIC": 203.79
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-13",
+    "fx_cny": 6.7014,
+    "prices_usd_kg": {
+      "XHLJ": 211.7,
+      "YNPS": 301.18,
+      "YNPR": 208.74,
+      "AXTG": 130.42,
+      "WYDH": 280.89,
+      "FDBH": 137.44,
+      "DNHG": 160.58,
+      "MLHC": 126.85,
+      "PTIC": 202.61
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-14",
+    "fx_cny": 6.689,
+    "prices_usd_kg": {
+      "XHLJ": 210.97,
+      "YNPS": 295.47,
+      "YNPR": 206.53,
+      "AXTG": 129.16,
+      "WYDH": 278.67,
+      "FDBH": 137.03,
+      "DNHG": 157.4,
+      "MLHC": 127.41,
+      "PTIC": 200.55
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-15",
+    "fx_cny": 6.6723,
+    "prices_usd_kg": {
+      "XHLJ": 214.03,
+      "YNPS": 304.22,
+      "YNPR": 206.44,
+      "AXTG": 127.01,
+      "WYDH": 280.28,
+      "FDBH": 139.06,
+      "DNHG": 156.87,
+      "MLHC": 125.26,
+      "PTIC": 202.38
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-16",
+    "fx_cny": 6.6701,
+    "prices_usd_kg": {
+      "XHLJ": 217.38,
+      "YNPS": 306.29,
+      "YNPR": 206.43,
+      "AXTG": 124.8,
+      "WYDH": 279.3,
+      "FDBH": 136.85,
+      "DNHG": 159.91,
+      "MLHC": 125.36,
+      "PTIC": 202.99
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-17",
+    "fx_cny": 6.6497,
+    "prices_usd_kg": {
+      "XHLJ": 210.99,
+      "YNPS": 301.42,
+      "YNPR": 204.91,
+      "AXTG": 125.7,
+      "WYDH": 281.27,
+      "FDBH": 136.17,
+      "DNHG": 158.51,
+      "MLHC": 125.83,
+      "PTIC": 201.02
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-18",
+    "fx_cny": 6.6685,
+    "prices_usd_kg": {
+      "XHLJ": 209.65,
+      "YNPS": 306.37,
+      "YNPR": 203.8,
+      "AXTG": 126.75,
+      "WYDH": 285.19,
+      "FDBH": 136.25,
+      "DNHG": 157.74,
+      "MLHC": 125.5,
+      "PTIC": 201.9
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-19",
+    "fx_cny": 6.7021,
+    "prices_usd_kg": {
+      "XHLJ": 214.15,
+      "YNPS": 308.03,
+      "YNPR": 204.37,
+      "AXTG": 127.99,
+      "WYDH": 282.6,
+      "FDBH": 135.57,
+      "DNHG": 159.21,
+      "MLHC": 125.54,
+      "PTIC": 203.0
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-20",
+    "fx_cny": 6.7034,
+    "prices_usd_kg": {
+      "XHLJ": 217.89,
+      "YNPS": 307.92,
+      "YNPR": 206.27,
+      "AXTG": 126.96,
+      "WYDH": 274.71,
+      "FDBH": 135.99,
+      "DNHG": 159.38,
+      "MLHC": 125.65,
+      "PTIC": 202.97
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-21",
+    "fx_cny": 6.7114,
+    "prices_usd_kg": {
+      "XHLJ": 220.78,
+      "YNPS": 309.58,
+      "YNPR": 209.91,
+      "AXTG": 126.04,
+      "WYDH": 281.61,
+      "FDBH": 134.04,
+      "DNHG": 159.62,
+      "MLHC": 126.69,
+      "PTIC": 204.77
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-22",
+    "fx_cny": 6.7397,
+    "prices_usd_kg": {
+      "XHLJ": 221.06,
+      "YNPS": 311.12,
+      "YNPR": 208.38,
+      "AXTG": 126.93,
+      "WYDH": 268.88,
+      "FDBH": 134.57,
+      "DNHG": 158.2,
+      "MLHC": 127.47,
+      "PTIC": 203.56
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-23",
+    "fx_cny": 6.7205,
+    "prices_usd_kg": {
+      "XHLJ": 217.31,
+      "YNPS": 308.94,
+      "YNPR": 209.25,
+      "AXTG": 127.94,
+      "WYDH": 263.45,
+      "FDBH": 132.09,
+      "DNHG": 161.57,
+      "MLHC": 128.16,
+      "PTIC": 202.3
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-24",
+    "fx_cny": 6.7288,
+    "prices_usd_kg": {
+      "XHLJ": 214.99,
+      "YNPS": 307.64,
+      "YNPR": 208.51,
+      "AXTG": 129.41,
+      "WYDH": 259.59,
+      "FDBH": 130.17,
+      "DNHG": 162.49,
+      "MLHC": 127.64,
+      "PTIC": 201.18
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-25",
+    "fx_cny": 6.7014,
+    "prices_usd_kg": {
+      "XHLJ": 216.23,
+      "YNPS": 302.91,
+      "YNPR": 206.18,
+      "AXTG": 132.31,
+      "WYDH": 260.93,
+      "FDBH": 130.02,
+      "DNHG": 161.98,
+      "MLHC": 126.85,
+      "PTIC": 200.74
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-26",
+    "fx_cny": 6.6931,
+    "prices_usd_kg": {
+      "XHLJ": 217.6,
+      "YNPS": 297.21,
+      "YNPR": 206.54,
+      "AXTG": 132.24,
+      "WYDH": 259.8,
+      "FDBH": 131.19,
+      "DNHG": 162.8,
+      "MLHC": 126.77,
+      "PTIC": 200.19
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-27",
+    "fx_cny": 6.7419,
+    "prices_usd_kg": {
+      "XHLJ": 215.42,
+      "YNPS": 296.75,
+      "YNPR": 207.13,
+      "AXTG": 132.6,
+      "WYDH": 260.77,
+      "FDBH": 135.33,
+      "DNHG": 162.66,
+      "MLHC": 127.2,
+      "PTIC": 200.43
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-28",
+    "fx_cny": 6.7473,
+    "prices_usd_kg": {
+      "XHLJ": 210.31,
+      "YNPS": 295.67,
+      "YNPR": 208.86,
+      "AXTG": 132.19,
+      "WYDH": 260.83,
+      "FDBH": 133.32,
+      "DNHG": 164.01,
+      "MLHC": 128.88,
+      "PTIC": 199.57
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-29",
+    "fx_cny": 6.7295,
+    "prices_usd_kg": {
+      "XHLJ": 214.04,
+      "YNPS": 296.08,
+      "YNPR": 210.02,
+      "AXTG": 130.56,
+      "WYDH": 257.91,
+      "FDBH": 133.12,
+      "DNHG": 162.9,
+      "MLHC": 127.26,
+      "PTIC": 199.66
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-30",
+    "fx_cny": 6.6893,
+    "prices_usd_kg": {
+      "XHLJ": 214.81,
+      "YNPS": 295.1,
+      "YNPR": 206.48,
+      "AXTG": 132.47,
+      "WYDH": 256.74,
+      "FDBH": 134.44,
+      "DNHG": 164.07,
+      "MLHC": 127.52,
+      "PTIC": 199.58
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-10-31",
+    "fx_cny": 6.6891,
+    "prices_usd_kg": {
+      "XHLJ": 213.32,
+      "YNPS": 303.38,
+      "YNPR": 207.01,
+      "AXTG": 134.41,
+      "WYDH": 251.69,
+      "FDBH": 134.5,
+      "DNHG": 162.78,
+      "MLHC": 127.19,
+      "PTIC": 200.26
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-01",
+    "fx_cny": 6.6741,
+    "prices_usd_kg": {
+      "XHLJ": 204.74,
+      "YNPS": 309.25,
+      "YNPR": 205.52,
+      "AXTG": 133.69,
+      "WYDH": 253.14,
+      "FDBH": 130.83,
+      "DNHG": 164.52,
+      "MLHC": 126.82,
+      "PTIC": 199.26
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-02",
+    "fx_cny": 6.6879,
+    "prices_usd_kg": {
+      "XHLJ": 204.04,
+      "YNPS": 315.13,
+      "YNPR": 205.17,
+      "AXTG": 136.47,
+      "WYDH": 260.94,
+      "FDBH": 131.42,
+      "DNHG": 164.11,
+      "MLHC": 126.15,
+      "PTIC": 201.22
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-03",
+    "fx_cny": 6.6976,
+    "prices_usd_kg": {
+      "XHLJ": 203.36,
+      "YNPS": 314.8,
+      "YNPR": 205.61,
+      "AXTG": 138.32,
+      "WYDH": 262.82,
+      "FDBH": 134.81,
+      "DNHG": 162.1,
+      "MLHC": 124.98,
+      "PTIC": 201.63
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-04",
+    "fx_cny": 6.7014,
+    "prices_usd_kg": {
+      "XHLJ": 207.17,
+      "YNPS": 317.95,
+      "YNPR": 209.25,
+      "AXTG": 138.97,
+      "WYDH": 258.86,
+      "FDBH": 134.17,
+      "DNHG": 160.97,
+      "MLHC": 123.42,
+      "PTIC": 202.64
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-05",
+    "fx_cny": 6.7048,
+    "prices_usd_kg": {
+      "XHLJ": 207.93,
+      "YNPS": 311.5,
+      "YNPR": 209.34,
+      "AXTG": 137.6,
+      "WYDH": 254.23,
+      "FDBH": 137.17,
+      "DNHG": 159.64,
+      "MLHC": 122.73,
+      "PTIC": 201.21
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-06",
+    "fx_cny": 6.7139,
+    "prices_usd_kg": {
+      "XHLJ": 208.29,
+      "YNPS": 308.04,
+      "YNPR": 209.73,
+      "AXTG": 136.1,
+      "WYDH": 250.17,
+      "FDBH": 137.91,
+      "DNHG": 161.3,
+      "MLHC": 124.0,
+      "PTIC": 200.48
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-07",
+    "fx_cny": 6.6997,
+    "prices_usd_kg": {
+      "XHLJ": 208.49,
+      "YNPS": 305.61,
+      "YNPR": 204.28,
+      "AXTG": 135.99,
+      "WYDH": 254.55,
+      "FDBH": 136.09,
+      "DNHG": 159.93,
+      "MLHC": 123.79,
+      "PTIC": 199.53
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-08",
+    "fx_cny": 6.6958,
+    "prices_usd_kg": {
+      "XHLJ": 211.84,
+      "YNPS": 310.34,
+      "YNPR": 204.65,
+      "AXTG": 134.92,
+      "WYDH": 250.54,
+      "FDBH": 134.73,
+      "DNHG": 159.32,
+      "MLHC": 122.98,
+      "PTIC": 200.08
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-09",
+    "fx_cny": 6.6906,
+    "prices_usd_kg": {
+      "XHLJ": 214.51,
+      "YNPS": 315.32,
+      "YNPR": 205.0,
+      "AXTG": 135.25,
+      "WYDH": 253.48,
+      "FDBH": 137.22,
+      "DNHG": 158.71,
+      "MLHC": 123.43,
+      "PTIC": 202.02
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-10",
+    "fx_cny": 6.7025,
+    "prices_usd_kg": {
+      "XHLJ": 214.46,
+      "YNPS": 316.43,
+      "YNPR": 204.62,
+      "AXTG": 134.82,
+      "WYDH": 254.74,
+      "FDBH": 137.06,
+      "DNHG": 156.54,
+      "MLHC": 122.74,
+      "PTIC": 201.93
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-11",
+    "fx_cny": 6.7113,
+    "prices_usd_kg": {
+      "XHLJ": 212.61,
+      "YNPS": 318.66,
+      "YNPR": 202.73,
+      "AXTG": 134.48,
+      "WYDH": 258.11,
+      "FDBH": 136.53,
+      "DNHG": 155.76,
+      "MLHC": 123.32,
+      "PTIC": 201.94
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-12",
+    "fx_cny": 6.6998,
+    "prices_usd_kg": {
+      "XHLJ": 208.91,
+      "YNPS": 312.21,
+      "YNPR": 204.35,
+      "AXTG": 134.71,
+      "WYDH": 254.54,
+      "FDBH": 139.52,
+      "DNHG": 153.1,
+      "MLHC": 124.69,
+      "PTIC": 200.27
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-13",
+    "fx_cny": 6.6876,
+    "prices_usd_kg": {
+      "XHLJ": 208.24,
+      "YNPS": 317.05,
+      "YNPR": 200.62,
+      "AXTG": 134.88,
+      "WYDH": 252.27,
+      "FDBH": 137.32,
+      "DNHG": 150.3,
+      "MLHC": 124.83,
+      "PTIC": 199.7
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-14",
+    "fx_cny": 6.6825,
+    "prices_usd_kg": {
+      "XHLJ": 208.25,
+      "YNPS": 314.98,
+      "YNPR": 201.93,
+      "AXTG": 135.87,
+      "WYDH": 256.16,
+      "FDBH": 137.41,
+      "DNHG": 149.53,
+      "MLHC": 123.33,
+      "PTIC": 199.91
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-15",
+    "fx_cny": 6.6583,
+    "prices_usd_kg": {
+      "XHLJ": 208.18,
+      "YNPS": 314.95,
+      "YNPR": 203.5,
+      "AXTG": 135.71,
+      "WYDH": 256.75,
+      "FDBH": 136.22,
+      "DNHG": 151.49,
+      "MLHC": 123.74,
+      "PTIC": 200.24
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-16",
+    "fx_cny": 6.6583,
+    "prices_usd_kg": {
+      "XHLJ": 207.46,
+      "YNPS": 320.27,
+      "YNPR": 201.35,
+      "AXTG": 134.04,
+      "WYDH": 259.36,
+      "FDBH": 140.38,
+      "DNHG": 149.42,
+      "MLHC": 124.04,
+      "PTIC": 201.02
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-17",
+    "fx_cny": 6.6726,
+    "prices_usd_kg": {
+      "XHLJ": 206.45,
+      "YNPS": 321.31,
+      "YNPR": 201.64,
+      "AXTG": 133.32,
+      "WYDH": 252.54,
+      "FDBH": 141.17,
+      "DNHG": 147.3,
+      "MLHC": 123.73,
+      "PTIC": 200.05
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-18",
+    "fx_cny": 6.6772,
+    "prices_usd_kg": {
+      "XHLJ": 203.68,
+      "YNPS": 319.28,
+      "YNPR": 202.51,
+      "AXTG": 134.95,
+      "WYDH": 245.4,
+      "FDBH": 141.35,
+      "DNHG": 146.29,
+      "MLHC": 122.89,
+      "PTIC": 198.62
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-19",
+    "fx_cny": 6.6737,
+    "prices_usd_kg": {
+      "XHLJ": 207.35,
+      "YNPS": 316.89,
+      "YNPR": 202.23,
+      "AXTG": 133.78,
+      "WYDH": 250.09,
+      "FDBH": 141.49,
+      "DNHG": 148.32,
+      "MLHC": 122.31,
+      "PTIC": 199.4
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-20",
+    "fx_cny": 6.6691,
+    "prices_usd_kg": {
+      "XHLJ": 209.34,
+      "YNPS": 313.73,
+      "YNPR": 202.95,
+      "AXTG": 132.52,
+      "WYDH": 251.73,
+      "FDBH": 142.13,
+      "DNHG": 149.06,
+      "MLHC": 120.47,
+      "PTIC": 199.36
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-21",
+    "fx_cny": 6.672,
+    "prices_usd_kg": {
+      "XHLJ": 211.47,
+      "YNPS": 305.39,
+      "YNPR": 203.07,
+      "AXTG": 131.9,
+      "WYDH": 252.63,
+      "FDBH": 142.66,
+      "DNHG": 151.14,
+      "MLHC": 119.54,
+      "PTIC": 198.63
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-22",
+    "fx_cny": 6.6927,
+    "prices_usd_kg": {
+      "XHLJ": 214.9,
+      "YNPS": 307.91,
+      "YNPR": 205.89,
+      "AXTG": 130.06,
+      "WYDH": 256.27,
+      "FDBH": 140.7,
+      "DNHG": 149.58,
+      "MLHC": 121.38,
+      "PTIC": 199.96
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-23",
+    "fx_cny": 6.6729,
+    "prices_usd_kg": {
+      "XHLJ": 212.68,
+      "YNPS": 309.35,
+      "YNPR": 206.94,
+      "AXTG": 131.92,
+      "WYDH": 256.54,
+      "FDBH": 140.44,
+      "DNHG": 151.25,
+      "MLHC": 121.73,
+      "PTIC": 200.36
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-24",
+    "fx_cny": 6.6537,
+    "prices_usd_kg": {
+      "XHLJ": 209.03,
+      "YNPS": 305.18,
+      "YNPR": 207.06,
+      "AXTG": 132.99,
+      "WYDH": 260.55,
+      "FDBH": 140.07,
+      "DNHG": 150.69,
+      "MLHC": 121.8,
+      "PTIC": 199.54
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-25",
+    "fx_cny": 6.6665,
+    "prices_usd_kg": {
+      "XHLJ": 207.02,
+      "YNPS": 305.73,
+      "YNPR": 206.79,
+      "AXTG": 131.26,
+      "WYDH": 265.52,
+      "FDBH": 142.02,
+      "DNHG": 155.14,
+      "MLHC": 119.73,
+      "PTIC": 200.05
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-26",
+    "fx_cny": 6.6589,
+    "prices_usd_kg": {
+      "XHLJ": 205.67,
+      "YNPS": 306.83,
+      "YNPR": 208.95,
+      "AXTG": 128.31,
+      "WYDH": 263.4,
+      "FDBH": 139.56,
+      "DNHG": 156.81,
+      "MLHC": 118.78,
+      "PTIC": 199.47
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-27",
+    "fx_cny": 6.6693,
+    "prices_usd_kg": {
+      "XHLJ": 207.78,
+      "YNPS": 310.81,
+      "YNPR": 207.68,
+      "AXTG": 130.51,
+      "WYDH": 263.63,
+      "FDBH": 137.81,
+      "DNHG": 158.46,
+      "MLHC": 119.88,
+      "PTIC": 200.69
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-28",
+    "fx_cny": 6.6828,
+    "prices_usd_kg": {
+      "XHLJ": 203.92,
+      "YNPS": 313.12,
+      "YNPR": 204.99,
+      "AXTG": 130.21,
+      "WYDH": 262.66,
+      "FDBH": 136.45,
+      "DNHG": 157.59,
+      "MLHC": 120.35,
+      "PTIC": 199.67
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-29",
+    "fx_cny": 6.6631,
+    "prices_usd_kg": {
+      "XHLJ": 210.23,
+      "YNPS": 314.52,
+      "YNPR": 206.85,
+      "AXTG": 132.27,
+      "WYDH": 264.79,
+      "FDBH": 136.37,
+      "DNHG": 156.64,
+      "MLHC": 119.34,
+      "PTIC": 201.59
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-11-30",
+    "fx_cny": 6.6564,
+    "prices_usd_kg": {
+      "XHLJ": 208.66,
+      "YNPS": 321.74,
+      "YNPR": 206.85,
+      "AXTG": 132.61,
+      "WYDH": 262.8,
+      "FDBH": 135.23,
+      "DNHG": 157.49,
+      "MLHC": 119.26,
+      "PTIC": 202.24
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-01",
+    "fx_cny": 6.676,
+    "prices_usd_kg": {
+      "XHLJ": 209.72,
+      "YNPS": 321.36,
+      "YNPR": 204.35,
+      "AXTG": 132.51,
+      "WYDH": 262.3,
+      "FDBH": 136.17,
+      "DNHG": 161.02,
+      "MLHC": 119.12,
+      "PTIC": 202.42
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-02",
+    "fx_cny": 6.6882,
+    "prices_usd_kg": {
+      "XHLJ": 212.12,
+      "YNPS": 327.22,
+      "YNPR": 207.03,
+      "AXTG": 131.74,
+      "WYDH": 265.1,
+      "FDBH": 136.19,
+      "DNHG": 160.27,
+      "MLHC": 119.12,
+      "PTIC": 204.28
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-03",
+    "fx_cny": 6.6678,
+    "prices_usd_kg": {
+      "XHLJ": 211.88,
+      "YNPS": 329.26,
+      "YNPR": 204.9,
+      "AXTG": 131.35,
+      "WYDH": 264.32,
+      "FDBH": 139.82,
+      "DNHG": 157.79,
+      "MLHC": 118.91,
+      "PTIC": 204.28
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-04",
+    "fx_cny": 6.681,
+    "prices_usd_kg": {
+      "XHLJ": 211.9,
+      "YNPS": 333.37,
+      "YNPR": 207.74,
+      "AXTG": 131.15,
+      "WYDH": 265.24,
+      "FDBH": 137.38,
+      "DNHG": 158.49,
+      "MLHC": 118.28,
+      "PTIC": 205.14
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-05",
+    "fx_cny": 6.6828,
+    "prices_usd_kg": {
+      "XHLJ": 206.98,
+      "YNPS": 335.81,
+      "YNPR": 210.71,
+      "AXTG": 130.66,
+      "WYDH": 271.24,
+      "FDBH": 135.09,
+      "DNHG": 158.98,
+      "MLHC": 118.63,
+      "PTIC": 205.45
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-06",
+    "fx_cny": 6.6705,
+    "prices_usd_kg": {
+      "XHLJ": 205.32,
+      "YNPS": 330.73,
+      "YNPR": 211.42,
+      "AXTG": 132.35,
+      "WYDH": 265.95,
+      "FDBH": 133.66,
+      "DNHG": 157.66,
+      "MLHC": 118.54,
+      "PTIC": 203.77
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-07",
+    "fx_cny": 6.6892,
+    "prices_usd_kg": {
+      "XHLJ": 204.17,
+      "YNPS": 329.18,
+      "YNPR": 215.51,
+      "AXTG": 131.7,
+      "WYDH": 267.38,
+      "FDBH": 133.12,
+      "DNHG": 157.56,
+      "MLHC": 119.11,
+      "PTIC": 203.9
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-08",
+    "fx_cny": 6.7096,
+    "prices_usd_kg": {
+      "XHLJ": 204.63,
+      "YNPS": 333.17,
+      "YNPR": 209.56,
+      "AXTG": 132.29,
+      "WYDH": 267.69,
+      "FDBH": 129.41,
+      "DNHG": 158.44,
+      "MLHC": 117.63,
+      "PTIC": 203.52
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-09",
+    "fx_cny": 6.7054,
+    "prices_usd_kg": {
+      "XHLJ": 205.63,
+      "YNPS": 317.8,
+      "YNPR": 206.39,
+      "AXTG": 132.29,
+      "WYDH": 272.17,
+      "FDBH": 133.33,
+      "DNHG": 159.12,
+      "MLHC": 117.61,
+      "PTIC": 201.82
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-10",
+    "fx_cny": 6.6933,
+    "prices_usd_kg": {
+      "XHLJ": 202.56,
+      "YNPS": 317.99,
+      "YNPR": 208.27,
+      "AXTG": 130.2,
+      "WYDH": 273.17,
+      "FDBH": 131.59,
+      "DNHG": 158.1,
+      "MLHC": 117.38,
+      "PTIC": 201.06
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-11",
+    "fx_cny": 6.7107,
+    "prices_usd_kg": {
+      "XHLJ": 203.95,
+      "YNPS": 315.94,
+      "YNPR": 205.09,
+      "AXTG": 130.92,
+      "WYDH": 272.38,
+      "FDBH": 129.92,
+      "DNHG": 159.12,
+      "MLHC": 118.09,
+      "PTIC": 200.55
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-12",
+    "fx_cny": 6.6951,
+    "prices_usd_kg": {
+      "XHLJ": 203.82,
+      "YNPS": 314.88,
+      "YNPR": 203.22,
+      "AXTG": 129.43,
+      "WYDH": 272.15,
+      "FDBH": 127.74,
+      "DNHG": 162.9,
+      "MLHC": 120.17,
+      "PTIC": 200.2
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-13",
+    "fx_cny": 6.7019,
+    "prices_usd_kg": {
+      "XHLJ": 207.25,
+      "YNPS": 316.6,
+      "YNPR": 203.07,
+      "AXTG": 129.62,
+      "WYDH": 279.07,
+      "FDBH": 131.93,
+      "DNHG": 167.24,
+      "MLHC": 119.69,
+      "PTIC": 202.72
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-14",
+    "fx_cny": 6.7135,
+    "prices_usd_kg": {
+      "XHLJ": 205.34,
+      "YNPS": 318.8,
+      "YNPR": 206.1,
+      "AXTG": 130.59,
+      "WYDH": 278.09,
+      "FDBH": 134.16,
+      "DNHG": 168.22,
+      "MLHC": 120.19,
+      "PTIC": 203.52
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-15",
+    "fx_cny": 6.7023,
+    "prices_usd_kg": {
+      "XHLJ": 202.02,
+      "YNPS": 322.87,
+      "YNPR": 204.56,
+      "AXTG": 130.99,
+      "WYDH": 278.2,
+      "FDBH": 135.46,
+      "DNHG": 166.76,
+      "MLHC": 118.45,
+      "PTIC": 203.3
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-16",
+    "fx_cny": 6.695,
+    "prices_usd_kg": {
+      "XHLJ": 206.11,
+      "YNPS": 319.62,
+      "YNPR": 208.92,
+      "AXTG": 130.47,
+      "WYDH": 274.78,
+      "FDBH": 133.8,
+      "DNHG": 167.45,
+      "MLHC": 122.41,
+      "PTIC": 203.84
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-17",
+    "fx_cny": 6.6478,
+    "prices_usd_kg": {
+      "XHLJ": 209.81,
+      "YNPS": 311.69,
+      "YNPR": 209.91,
+      "AXTG": 131.38,
+      "WYDH": 276.39,
+      "FDBH": 133.66,
+      "DNHG": 165.13,
+      "MLHC": 122.54,
+      "PTIC": 203.43
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-18",
+    "fx_cny": 6.6428,
+    "prices_usd_kg": {
+      "XHLJ": 212.05,
+      "YNPS": 311.45,
+      "YNPR": 210.25,
+      "AXTG": 130.92,
+      "WYDH": 270.99,
+      "FDBH": 132.95,
+      "DNHG": 166.13,
+      "MLHC": 123.9,
+      "PTIC": 203.31
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-19",
+    "fx_cny": 6.6328,
+    "prices_usd_kg": {
+      "XHLJ": 217.03,
+      "YNPS": 309.8,
+      "YNPR": 208.01,
+      "AXTG": 130.03,
+      "WYDH": 272.14,
+      "FDBH": 131.4,
+      "DNHG": 163.06,
+      "MLHC": 125.34,
+      "PTIC": 203.3
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-20",
+    "fx_cny": 6.6062,
+    "prices_usd_kg": {
+      "XHLJ": 216.45,
+      "YNPS": 309.5,
+      "YNPR": 207.98,
+      "AXTG": 130.22,
+      "WYDH": 272.94,
+      "FDBH": 129.92,
+      "DNHG": 162.09,
+      "MLHC": 125.58,
+      "PTIC": 203.02
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-21",
+    "fx_cny": 6.6027,
+    "prices_usd_kg": {
+      "XHLJ": 219.31,
+      "YNPS": 302.23,
+      "YNPR": 207.76,
+      "AXTG": 127.15,
+      "WYDH": 272.61,
+      "FDBH": 134.88,
+      "DNHG": 164.13,
+      "MLHC": 125.34,
+      "PTIC": 202.64
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-22",
+    "fx_cny": 6.5989,
+    "prices_usd_kg": {
+      "XHLJ": 217.93,
+      "YNPS": 300.51,
+      "YNPR": 205.81,
+      "AXTG": 125.35,
+      "WYDH": 274.38,
+      "FDBH": 135.56,
+      "DNHG": 165.48,
+      "MLHC": 126.21,
+      "PTIC": 202.1
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-23",
+    "fx_cny": 6.6146,
+    "prices_usd_kg": {
+      "XHLJ": 219.22,
+      "YNPS": 297.15,
+      "YNPR": 210.18,
+      "AXTG": 126.42,
+      "WYDH": 275.66,
+      "FDBH": 138.12,
+      "DNHG": 167.48,
+      "MLHC": 127.9,
+      "PTIC": 203.26
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-24",
+    "fx_cny": 6.6077,
+    "prices_usd_kg": {
+      "XHLJ": 222.07,
+      "YNPS": 298.39,
+      "YNPR": 212.01,
+      "AXTG": 127.34,
+      "WYDH": 272.34,
+      "FDBH": 140.82,
+      "DNHG": 165.29,
+      "MLHC": 126.7,
+      "PTIC": 203.94
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-25",
+    "fx_cny": 6.6018,
+    "prices_usd_kg": {
+      "XHLJ": 217.77,
+      "YNPS": 293.88,
+      "YNPR": 212.33,
+      "AXTG": 128.15,
+      "WYDH": 272.74,
+      "FDBH": 142.65,
+      "DNHG": 167.08,
+      "MLHC": 126.18,
+      "PTIC": 202.98
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-26",
+    "fx_cny": 6.6164,
+    "prices_usd_kg": {
+      "XHLJ": 212.84,
+      "YNPS": 286.13,
+      "YNPR": 209.84,
+      "AXTG": 128.13,
+      "WYDH": 267.17,
+      "FDBH": 142.22,
+      "DNHG": 170.1,
+      "MLHC": 125.95,
+      "PTIC": 200.15
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-27",
+    "fx_cny": 6.6422,
+    "prices_usd_kg": {
+      "XHLJ": 211.91,
+      "YNPS": 289.57,
+      "YNPR": 210.58,
+      "AXTG": 129.69,
+      "WYDH": 267.68,
+      "FDBH": 144.62,
+      "DNHG": 167.82,
+      "MLHC": 125.12,
+      "PTIC": 200.85
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-28",
+    "fx_cny": 6.6726,
+    "prices_usd_kg": {
+      "XHLJ": 207.98,
+      "YNPS": 299.05,
+      "YNPR": 208.24,
+      "AXTG": 129.08,
+      "WYDH": 271.02,
+      "FDBH": 143.98,
+      "DNHG": 166.85,
+      "MLHC": 123.62,
+      "PTIC": 201.36
+    },
+    "seeded": true
+  },
+  {
+    "date": "2026-12-29",
+    "fx_cny": 6.6726,
+    "prices_usd_kg": {
+      "XHLJ": 209.25,
+      "YNPS": 299.3,
+      "YNPR": 209.3,
+      "AXTG": 127.54,
+      "WYDH": 271.41,
+      "FDBH": 141.0,
+      "DNHG": 166.47,
+      "MLHC": 123.0,
+      "PTIC": 201.19
+    },
+    "seeded": false
+  }
+]
