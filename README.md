@@ -23,7 +23,7 @@ Designed to be dropped as a link whenever someone posts complete off-topic nonse
   - `MLHC` Fuzhou Jasmine Pearls (`福州茉莉花茶`)
 - **Deep-Link Relevance Audit Banner**: Pass query parameters to roast any specific tangent live:
   ```text
-  https://your-site.example/?topic=fish&tangent=motorcycles&variety=XHLJ&unit=kg&currency=USD
+  https://tpotic.xyz/?topic=fish&tangent=motorcycles&variety=XHLJ&unit=kg&currency=USD
   ```
   Supported aliases: `topic`/`about`, `tangent`/`said`/`point`, `variety` (ticker), `unit` (`kg`, `jin`, `cake`, `100g`, `lb`, `oz`, `tonne`, `cup`), `currency` (`USD`, `CNY`, `EUR`, `GBP`, `JPY`).
   All user-provided URL parameters are length-capped and rendered via `textContent` (XSS-safe).
@@ -58,8 +58,24 @@ Designed to be dropped as a link whenever someone posts complete off-topic nonse
    - Under **Workflow permissions**, select **Read and write permissions**, then click **Save**
    - Optionally trigger **Actions → Update Price of Tea in China → Run workflow** once to test immediately
    - From then on, the workflow runs daily at **01:00 UTC (09:00 AM China Standard Time)**
-4. **Custom Domain (Optional)**:
-   - When you're ready for a custom URL, add a `CNAME` file containing your domain (e.g., `priceofteainchina.com`) to the repo root, configure DNS records per GitHub Pages docs, and enable **Enforce HTTPS**.
+4. **Custom Domain (`tpotic.xyz` via Namecheap)**:
+   The repo includes a root `CNAME` file set to `tpotic.xyz`. In **Namecheap → Domain List → Manage `tpotic.xyz` → Advanced DNS**, remove any default parking/redirect records for `@` or `www` and add:
+
+   | Type | Host | Value | TTL |
+   | :--- | :--- | :--- | :--- |
+   | `A Record` | `@` | `185.199.108.153` | Automatic |
+   | `A Record` | `@` | `185.199.109.153` | Automatic |
+   | `A Record` | `@` | `185.199.110.153` | Automatic |
+   | `A Record` | `@` | `185.199.111.153` | Automatic |
+   | `AAAA Record` *(optional)* | `@` | `2606:50c0:8000::153` | Automatic |
+   | `AAAA Record` *(optional)* | `@` | `2606:50c0:8001::153` | Automatic |
+   | `AAAA Record` *(optional)* | `@` | `2606:50c0:8002::153` | Automatic |
+   | `AAAA Record` *(optional)* | `@` | `2606:50c0:8003::153` | Automatic |
+   | `CNAME Record` | `www` | `<your-github-username>.github.io` | Automatic |
+
+   Then in GitHub **Settings → Pages**:
+   - Confirm **Custom domain** shows `tpotic.xyz` and DNS check passes
+   - Enable **Enforce HTTPS** once GitHub finishes provisioning the TLS certificate
 
 ---
 

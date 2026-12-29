@@ -48,7 +48,7 @@ DEFAULT_FX = {"CNY": 6.70, "EUR": 0.94, "GBP": 0.78, "JPY": 162.0}
 
 USER_AGENT = (
     "Mozilla/5.0 (compatible; PTIC-TeaPriceIndex/1.0; "
-    "+https://github.com/price-of-tea-in-china)"
+    "+https://tpotic.xyz)"
 )
 
 EXCLUDED_WORDS = (

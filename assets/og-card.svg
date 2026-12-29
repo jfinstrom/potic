@@ -23,7 +23,7 @@
   <line x1="36" y1="100" x2="1164" y2="100" stroke="#334155" stroke-width="1.5"/>
 
   <rect x="64" y="54" width="12" height="28" rx="2" fill="#f59e0b"/>
-  <text x="88" y="75" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="2">PTIC TERMINAL // 中国茶叶综合指数</text>
+  <text x="88" y="75" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="2">TPOTIC.XYZ // PTIC TERMINAL // 中国茶叶综合指数</text>
   <text id="og-date" x="1132" y="74" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">UPDATED 2026-12-29 UTC</text>
 
   <!-- Main Heading -->
