@@ -40,6 +40,8 @@ LATEST_PATH = DATA_DIR / "latest.json"
 HISTORY_PATH = DATA_DIR / "history.json"
 INDEX_PATH = ROOT / "index.html"
 OG_CARD_PATH = ROOT / "assets" / "og-card.svg"
+OG_PNG_PATH = ROOT / "assets" / "og-card.png"
+SITE_URL = "https://tpotic.xyz"
 
 MAX_HISTORY_DAYS = 365
 SEED_DAYS = 90
@@ -562,6 +564,16 @@ def compute_ticker_stats(
     }
 
 
+def _escape_attr(text: str) -> str:
+    """Escape HTML attribute value delimited by double quotes without turning apostrophes into &#x27;."""
+    return (
+        text.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
 def update_index_html_meta(
     usd_kg: float,
     cny_kg: float,
@@ -573,18 +585,36 @@ def update_index_html_meta(
         return
 
     sign = "+" if change_1d_pct >= 0 else ""
+    title_str = f"Price of Tea in China: ${usd_kg:,.2f}/kg — PTIC Terminal"
     desc = (
         f"Today's Price of Tea in China (PTIC): ${usd_kg:,.2f}/kg "
         f"(¥{cny_kg:,.2f}/kg, {sign}{change_1d_pct:.2f}% 24h) as of {date_str}. "
         f"Live daily Chinese tea varieties by weight — drop this link whenever someone posts off-topic nonsense."
     )
-    escaped = html.escape(desc, quote=True)
+    img_url = f"{SITE_URL}/assets/og-card.png?v={date_str}"
+    img_alt = (
+        f"PTIC Terminal live chart showing today's Price of Tea in China "
+        f"(${usd_kg:,.2f}/kg, {sign}{change_1d_pct:.2f}% 24h as of {date_str})."
+    )
+
+    esc_title = _escape_attr(title_str)
+    esc_desc = _escape_attr(desc)
+    esc_img = _escape_attr(img_url)
+    esc_alt = _escape_attr(img_alt)
+
     text = INDEX_PATH.read_text(encoding="utf-8")
 
     patterns = [
-        (r'(<meta\s+name="description"\s+content=")[^"]*(")', rf"\g<1>{escaped}\g<2>"),
-        (r'(<meta\s+property="og:description"\s+content=")[^"]*(")', rf"\g<1>{escaped}\g<2>"),
-        (r'(<meta\s+name="twitter:description"\s+content=")[^"]*(")', rf"\g<1>{escaped}\g<2>"),
+        (r'(<meta\s+name="description"\s+content=")[^"]*(")', rf"\g<1>{esc_desc}\g<2>"),
+        (r'(<meta\s+property="og:title"\s+content=")[^"]*(")', rf"\g<1>{esc_title}\g<2>"),
+        (r'(<meta\s+property="og:description"\s+content=")[^"]*(")', rf"\g<1>{esc_desc}\g<2>"),
+        (r'(<meta\s+property="og:image"\s+content=")[^"]*(")', rf"\g<1>{esc_img}\g<2>"),
+        (r'(<meta\s+property="og:image:secure_url"\s+content=")[^"]*(")', rf"\g<1>{esc_img}\g<2>"),
+        (r'(<meta\s+property="og:image:alt"\s+content=")[^"]*(")', rf"\g<1>{esc_alt}\g<2>"),
+        (r'(<meta\s+name="twitter:title"\s+content=")[^"]*(")', rf"\g<1>{esc_title}\g<2>"),
+        (r'(<meta\s+name="twitter:description"\s+content=")[^"]*(")', rf"\g<1>{esc_desc}\g<2>"),
+        (r'(<meta\s+name="twitter:image"\s+content=")[^"]*(")', rf"\g<1>{esc_img}\g<2>"),
+        (r'(<meta\s+name="twitter:image:alt"\s+content=")[^"]*(")', rf"\g<1>{esc_alt}\g<2>"),
     ]
     updated = text
     for pat, repl in patterns:
@@ -594,6 +624,413 @@ def update_index_html_meta(
 
     if updated != text:
         INDEX_PATH.write_text(updated, encoding="utf-8")
+
+
+def _load_font(candidates: list[str], size: int) -> Any:
+    from PIL import ImageFont
+
+    for path in candidates:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size=size)
+            except OSError:
+                continue
+    return ImageFont.load_default()
+
+
+def render_og_card_png(
+    composite_obj: dict[str, Any],
+    varieties_out: list[dict[str, Any]],
+    fx_cny: float,
+    date_str: str,
+) -> None:
+    """Render a crisp 2x supersampled 1200x630 PNG Open Graph preview card."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        print("[OG-PNG] Pillow not installed; skipping og-card.png generation.", file=sys.stderr)
+        return
+
+    S = 2  # 2x supersampling for crisp edges
+    W, H = 1200 * S, 630 * S
+
+    mono_bold_paths = [
+        "C:/Windows/Fonts/consolab.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+    ]
+    mono_reg_paths = [
+        "C:/Windows/Fonts/consola.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+    ]
+    sans_bold_paths = [
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ]
+    sans_reg_paths = [
+        "C:/Windows/Fonts/segoeui.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+
+    f_badge = _load_font(mono_bold_paths, 18 * S)
+    f_hdr = _load_font(mono_bold_paths, 17 * S)
+    f_hdr_dim = _load_font(mono_reg_paths, 15 * S)
+    f_kicker = _load_font(mono_bold_paths, 15 * S)
+    f_price = _load_font(mono_bold_paths, 76 * S)
+    f_unit = _load_font(mono_reg_paths, 30 * S)
+    f_cny = _load_font(mono_reg_paths, 22 * S)
+    f_delta = _load_font(mono_bold_paths, 19 * S)
+    f_tile_tk = _load_font(mono_bold_paths, 15 * S)
+    f_tile_nm = _load_font(sans_reg_paths, 13 * S)
+    f_tile_pr = _load_font(mono_bold_paths, 21 * S)
+    f_tile_dl = _load_font(mono_bold_paths, 14 * S)
+    f_chart_lbl = _load_font(mono_bold_paths, 13 * S)
+    f_chart_ax = _load_font(mono_reg_paths, 13 * S)
+    f_alert = _load_font(mono_bold_paths, 17 * S)
+    f_alert_dim = _load_font(mono_reg_paths, 17 * S)
+    f_brand_sm = _load_font(sans_bold_paths, 13 * S)
+    _ = f_brand_sm
+
+    # Palette (opaque colors for direct draw; alpha gradients use alpha_composite)
+    bg = (9, 13, 18, 255)
+    card_bg = (14, 20, 30, 255)
+    hdr_bg = (11, 16, 24, 255)
+    panel_bg = (10, 15, 23, 255)
+    tile_bg = (18, 26, 39, 255)
+    border = (43, 58, 80, 255)
+    border_sub = (32, 45, 64, 255)
+    grid_col = (24, 34, 49, 255)
+    text = (248, 250, 252, 255)
+    muted = (148, 163, 184, 255)
+    dim = (100, 116, 139, 255)
+    amber = (245, 158, 11, 255)
+    amber_hi = (252, 211, 77, 255)
+    amber_bg = (30, 20, 6, 255)
+    green = (16, 185, 129, 255)
+    red = (239, 68, 68, 255)
+
+    img = Image.new("RGBA", (W, H), bg)
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Subtle background grid
+    step = 60 * S
+    for gx in range(0, W, step):
+        draw.line([(gx, 0), (gx, H)], fill=grid_col, width=1 * S)
+    for gy in range(0, H, step):
+        draw.line([(0, gy), (W, gy)], fill=grid_col, width=1 * S)
+
+    # Outer terminal frame
+    mx, my = 32 * S, 30 * S
+    draw.rounded_rectangle(
+        [mx, my, W - mx, H - my],
+        radius=16 * S,
+        fill=card_bg,
+        outline=border,
+        width=2 * S,
+    )
+
+    # Header bar
+    hdr_h = 66 * S
+    draw.rounded_rectangle(
+        [mx, my, W - mx, my + hdr_h],
+        radius=16 * S,
+        fill=hdr_bg,
+    )
+    draw.rectangle([mx, my + hdr_h - 18 * S, W - mx, my + hdr_h], fill=hdr_bg)
+    draw.line([(mx, my + hdr_h), (W - mx, my + hdr_h)], fill=border, width=2 * S)
+    # Amber top-left accent strip
+    draw.rounded_rectangle(
+        [mx + 22 * S, my + 18 * S, mx + 92 * S, my + 48 * S],
+        radius=6 * S,
+        fill=amber,
+    )
+    draw.text((mx + 34 * S, my + 22 * S), "PTIC", font=f_badge, fill=(10, 12, 16, 255))
+    draw.text(
+        (mx + 108 * S, my + 23 * S),
+        "TPOTIC.XYZ  //  PRICE OF TEA IN CHINA EXCHANGE",
+        font=f_hdr,
+        fill=text,
+    )
+
+    # Live status pill (top right)
+    pill_text = f"LIVE  {date_str} UTC"
+    pb = draw.textbbox((0, 0), pill_text, font=f_hdr_dim)
+    pw = (pb[2] - pb[0]) + 44 * S
+    px2 = W - mx - 22 * S
+    px1 = px2 - pw
+    py1 = my + 18 * S
+    py2 = my + 48 * S
+    draw.rounded_rectangle(
+        [px1, py1, px2, py2],
+        radius=15 * S,
+        fill=(14, 34, 28, 255),
+        outline=(16, 185, 129, 140),
+        width=2 * S,
+    )
+    draw.ellipse([px1 + 13 * S, py1 + 10 * S, px1 + 23 * S, py1 + 20 * S], fill=green)
+    draw.text((px1 + 31 * S, py1 + 7 * S), pill_text, font=f_hdr_dim, fill=(167, 243, 208, 255))
+
+    # Extract composite data
+    usd_kg = float(composite_obj["price_usd_kg"])
+    cny_kg = float(composite_obj["price_cny_kg"])
+    chg_1d = float(composite_obj["change_1d_pct"])
+    is_up = chg_1d >= 0
+    delta_col = green if is_up else red
+    sign = "+" if is_up else ""
+
+    # Left column layout
+    lx = mx + 36 * S
+    content_top = my + hdr_h + 36 * S
+
+    draw.text(
+        (lx, content_top),
+        "CHINA TEA COMPOSITE INDEX (PTIC)",
+        font=f_kicker,
+        fill=amber,
+    )
+
+    price_str = f"${usd_kg:,.2f}"
+    p_y = content_top + 32 * S
+    draw.text((lx, p_y), price_str, font=f_price, fill=text)
+    pbox = draw.textbbox((lx, p_y), price_str, font=f_price)
+    draw.text((pbox[2] + 12 * S, p_y + 38 * S), "/ kg", font=f_unit, fill=muted)
+
+    # Secondary row: CNY price + delta pill with vector triangle
+    sub_y = p_y + 96 * S
+    cny_str = f"¥{cny_kg:,.2f} / kg CNY"
+    draw.text((lx, sub_y + 5 * S), cny_str, font=f_cny, fill=muted)
+    cbox = draw.textbbox((lx, sub_y + 5 * S), cny_str, font=f_cny)
+
+    d_text = f"{sign}{chg_1d:.2f}% 24H"
+    dbox = draw.textbbox((0, 0), d_text, font=f_delta)
+    dp_x1 = cbox[2] + 22 * S
+    dp_w = (dbox[2] - dbox[0]) + 46 * S
+    dp_x2 = dp_x1 + dp_w
+    dp_y1 = sub_y
+    dp_y2 = sub_y + 38 * S
+
+    # Alpha-composite translucent delta pill properly
+    dp_fill = (16, 42, 34, 255) if is_up else (44, 18, 22, 255)
+    dp_outline = (16, 185, 129, 255) if is_up else (239, 68, 68, 255)
+    dp_text_col = (110, 231, 183, 255) if is_up else (252, 165, 165, 255)
+    draw.rounded_rectangle(
+        [dp_x1, dp_y1, dp_x2, dp_y2],
+        radius=8 * S,
+        fill=dp_fill,
+        outline=dp_outline,
+        width=2 * S,
+    )
+    # Vector triangle arrow
+    ax = dp_x1 + 17 * S
+    ay_mid = (dp_y1 + dp_y2) // 2
+    if is_up:
+        tri = [(ax, ay_mid - 6 * S), (ax - 6 * S, ay_mid + 5 * S), (ax + 6 * S, ay_mid + 5 * S)]
+    else:
+        tri = [(ax, ay_mid + 6 * S), (ax - 6 * S, ay_mid - 5 * S), (ax + 6 * S, ay_mid - 5 * S)]
+    draw.polygon(tri, fill=delta_col)
+    draw.text((dp_x1 + 31 * S, dp_y1 + 8 * S), d_text, font=f_delta, fill=dp_text_col)
+
+    # FX note line
+    draw.text(
+        (lx, sub_y + 52 * S),
+        f"SPOT FX: 1 USD = {fx_cny:.4f} CNY  |  8 VARIETIES  |  UPDATED DAILY",
+        font=f_chart_ax,
+        fill=dim,
+    )
+
+    # 3 Mini Ticker Tiles on Left Bottom
+    featured_tickers = [
+        ("XHLJ", "Longjing Green"),
+        ("YNPS", "Raw Pu-erh"),
+        ("WYDH", "Da Hong Pao"),
+    ]
+    vmap = {v["ticker"]: v for v in varieties_out}
+    tile_y1 = content_top + 228 * S
+    tile_y2 = tile_y1 + 114 * S
+    tile_gap = 14 * S
+    left_col_w = 626 * S
+    tile_w = (left_col_w - tile_gap * 2) // 3
+
+    for idx, (tk, short_name) in enumerate(featured_tickers):
+        v = vmap.get(tk)
+        if not v:
+            continue
+        tx1 = lx + idx * (tile_w + tile_gap)
+        tx2 = tx1 + tile_w
+        draw.rounded_rectangle(
+            [tx1, tile_y1, tx2, tile_y2],
+            radius=10 * S,
+            fill=tile_bg,
+            outline=border_sub,
+            width=2 * S,
+        )
+        draw.text((tx1 + 14 * S, tile_y1 + 12 * S), tk, font=f_tile_tk, fill=amber_hi)
+        draw.text((tx1 + 14 * S, tile_y1 + 32 * S), short_name, font=f_tile_nm, fill=muted)
+        draw.text(
+            (tx1 + 14 * S, tile_y1 + 56 * S),
+            f"${float(v['price_usd_kg']):,.2f}",
+            font=f_tile_pr,
+            fill=text,
+        )
+        vd = float(v["change_1d_pct"])
+        vcol = green if vd >= 0 else red
+        vs = "+" if vd >= 0 else ""
+        # Small inline triangle
+        tax = tx1 + 19 * S
+        tay = tile_y1 + 92 * S
+        if vd >= 0:
+            vtri = [(tax, tay - 5 * S), (tax - 5 * S, tay + 4 * S), (tax + 5 * S, tay + 4 * S)]
+        else:
+            vtri = [(tax, tay + 5 * S), (tax - 5 * S, tay - 4 * S), (tax + 5 * S, tay - 4 * S)]
+        draw.polygon(vtri, fill=vcol)
+        draw.text(
+            (tx1 + 30 * S, tile_y1 + 83 * S),
+            f"{vs}{vd:.2f}%",
+            font=f_tile_dl,
+            fill=vcol,
+        )
+
+    # Right column: Framed 30D Spot Chart Panel
+    rx1 = lx + left_col_w + 30 * S
+    rx2 = W - mx - 32 * S
+    ry1 = content_top - 4 * S
+    ry2 = tile_y2
+
+    draw.rounded_rectangle(
+        [rx1, ry1, rx2, ry2],
+        radius=12 * S,
+        fill=panel_bg,
+        outline=border_sub,
+        width=2 * S,
+    )
+    draw.text(
+        (rx1 + 18 * S, ry1 + 16 * S),
+        "30D SPOT TREND (USD/KG)",
+        font=f_chart_lbl,
+        fill=muted,
+    )
+
+    spark = [float(x) for x in (composite_obj.get("sparkline_usd_kg") or [])]
+    if len(spark) < 2:
+        spark = [usd_kg, usd_kg]
+
+    s_min = min(spark)
+    s_max = max(spark)
+    s_pad = (s_max - s_min) * 0.16 or max(1.0, usd_kg * 0.02)
+    y_lo = s_min - s_pad
+    y_hi = s_max + s_pad
+    trend_up = spark[-1] >= spark[0]
+    line_col = green if trend_up else red
+    area_col = (16, 185, 129, 55) if trend_up else (239, 68, 68, 55)
+
+    # High/Low readout top right of chart panel
+    hl_text = f"H ${s_max:,.2f}  L ${s_min:,.2f}"
+    hlb = draw.textbbox((0, 0), hl_text, font=f_chart_ax)
+    draw.text((rx2 - 18 * S - (hlb[2] - hlb[0]), ry1 + 16 * S), hl_text, font=f_chart_ax, fill=dim)
+
+    cp_x1 = rx1 + 20 * S
+    cp_x2 = rx2 - 22 * S
+    cp_y1 = ry1 + 52 * S
+    cp_y2 = ry2 - 28 * S
+    cp_w = cp_x2 - cp_x1
+    cp_h = cp_y2 - cp_y1
+
+    # Horizontal grid lines inside chart
+    for i in range(4):
+        gy = cp_y1 + int((i / 3) * cp_h)
+        draw.line([(cp_x1, gy), (cp_x2, gy)], fill=grid_col, width=1 * S)
+
+    pts = []
+    n = len(spark)
+    for i, val in enumerate(spark):
+        px = cp_x1 + (i / (n - 1)) * cp_w
+        py = cp_y2 - ((val - y_lo) / (y_hi - y_lo)) * cp_h
+        pts.append((px, py))
+
+    # Translucent vertical-gradient area fill via separate RGBA layer
+    area_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    area_mask = Image.new("L", (W, H), 0)
+    mask_draw = ImageDraw.Draw(area_mask)
+    poly = [(pts[0][0], cp_y2)] + pts + [(pts[-1][0], cp_y2)]
+    mask_draw.polygon(poly, fill=255)
+
+    grad_strip = Image.new("RGBA", (1, max(1, cp_h)), (0, 0, 0, 0))
+    base_rgb = (16, 185, 129) if trend_up else (239, 68, 68)
+    for gy_off in range(max(1, cp_h)):
+        frac = 1.0 - (gy_off / max(1, cp_h - 1))
+        alpha = int(85 * (frac ** 1.35))
+        grad_strip.putpixel((0, gy_off), (base_rgb[0], base_rgb[1], base_rgb[2], alpha))
+    grad_full = grad_strip.resize((max(1, cp_w + 1), max(1, cp_h)), Image.Resampling.NEAREST)
+    area_layer.paste(grad_full, (cp_x1, cp_y1))
+    masked_area = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    masked_area.paste(area_layer, (0, 0), area_mask)
+    img = Image.alpha_composite(img, masked_area)
+
+    # Re-create draw after alpha_composite
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Line stroke
+    draw.line(pts, fill=line_col, width=4 * S, joint="curve")
+
+    # Glowing endpoint dot (properly alpha-composited)
+    ex, ey = pts[-1]
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(glow)
+    gdraw.ellipse([ex - 13 * S, ey - 13 * S, ex + 13 * S, ey + 13 * S], fill=(base_rgb[0], base_rgb[1], base_rgb[2], 95))
+    img = Image.alpha_composite(img, glow)
+    draw = ImageDraw.Draw(img, "RGBA")
+    draw.ellipse([ex - 5 * S, ey - 5 * S, ex + 5 * S, ey + 5 * S], fill=line_col, outline=text, width=2 * S)
+
+    # Subtle bottom axis labels inside chart
+    draw.text((cp_x1, cp_y2 + 6 * S), "-30D", font=f_chart_ax, fill=dim)
+    tb = draw.textbbox((0, 0), "TODAY", font=f_chart_ax)
+    draw.text((cp_x2 - (tb[2] - tb[0]), cp_y2 + 6 * S), "TODAY", font=f_chart_ax, fill=muted)
+
+    # Bottom Compliance Alert Bar
+    ay1 = tile_y2 + 30 * S
+    ay2 = H - my - 26 * S
+    ax1 = lx
+    ax2 = rx2
+    draw.rounded_rectangle(
+        [ax1, ay1, ax2, ay2],
+        radius=10 * S,
+        fill=amber_bg,
+        outline=amber,
+        width=2 * S,
+    )
+    draw.rounded_rectangle(
+        [ax1, ay1, ax1 + 10 * S, ay2],
+        radius=4 * S,
+        fill=amber,
+    )
+    mid_y = (ay1 + ay2) // 2 - 11 * S
+    part1 = "RELEVANCE AUDIT"
+    part2 = "  |  CORRELATION WITH THEIR POINT: "
+    part3 = "r = 0.0000"
+    part4 = "  |  VERDICT: "
+    part5 = "UNRELATED"
+
+    cx = ax1 + 28 * S
+    for txt, fnt, col in [
+        (part1, f_alert, amber),
+        (part2, f_alert_dim, amber_hi),
+        (part3, f_alert, text),
+        (part4, f_alert_dim, amber_hi),
+        (part5, f_alert, red),
+    ]:
+        draw.text((cx, mid_y), txt, font=fnt, fill=col)
+        bb = draw.textbbox((cx, mid_y), txt, font=fnt)
+        cx = bb[2]
+
+    # Downsample to crisp 1200x630 RGB PNG
+    final = img.convert("RGB").resize((1200, 630), Image.Resampling.LANCZOS)
+    final.save(OG_PNG_PATH, format="PNG", optimize=True)
+    print(f"[OG-PNG] Generated {OG_PNG_PATH.name} (1200x630).")
 
 
 def update_og_card_svg(
@@ -767,7 +1204,7 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    # 5. Update Open Graph tags in index.html & SVG card
+    # 5. Update Open Graph tags in index.html, SVG card, and raster PNG card
     update_index_html_meta(
         usd_kg=composite_usd_kg,
         cny_kg=composite_cny_kg,
@@ -778,6 +1215,12 @@ def main() -> int:
         usd_kg=composite_usd_kg,
         cny_kg=composite_cny_kg,
         change_1d_pct=composite_stats["change_1d_pct"],
+        date_str=today_iso,
+    )
+    render_og_card_png(
+        composite_obj=composite_obj,
+        varieties_out=varieties_out,
+        fx_cny=fx_cny,
         date_str=today_iso,
     )
 

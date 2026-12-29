@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow for OG preview card
+        run: pip install --quiet pillow
+
       - name: Fetch daily FX & Chinese tea prices
         run: python scripts/update_prices.py
 
@@ -32,6 +35,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/history.json index.html assets/og-card.svg
+          git add data/latest.json data/history.json index.html assets/og-card.svg assets/og-card.png
           git commit -m "chore(data): update daily China tea prices ($(date -u +%Y-%m-%d))"
           git push
