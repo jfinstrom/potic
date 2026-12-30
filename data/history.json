@@ -1438,5 +1438,21 @@
       "PTIC": 201.19
     },
     "seeded": false
+  },
+  {
+    "date": "2026-12-30",
+    "fx_cny": 6.6726,
+    "prices_usd_kg": {
+      "XHLJ": 209.25,
+      "YNPS": 299.3,
+      "YNPR": 209.3,
+      "AXTG": 127.54,
+      "WYDH": 271.41,
+      "FDBH": 141.0,
+      "DNHG": 166.47,
+      "MLHC": 123.0,
+      "PTIC": 201.19
+    },
+    "seeded": false
   }
 ]
