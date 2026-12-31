@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-30T01:05:23Z",
-  "date": "2026-12-30",
+  "updated_at": "2026-12-31T01:05:18Z",
+  "date": "2026-12-31",
   "fx": {
     "base": "USD",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "source": "Frankfurter API (central bank reference)",
     "rates": {
-      "CNY": 6.6726,
-      "EUR": 0.93791,
-      "GBP": 0.78236,
-      "JPY": 162.79
+      "CNY": 6.6621,
+      "EUR": 0.94366,
+      "GBP": 0.78747,
+      "JPY": 162.53
     }
   },
   "meta": {
     "live_varieties": 8,
     "total_varieties": 8,
     "total_samples": 559,
-    "history_days": 91,
+    "history_days": 92,
     "seeded_history_days": 89,
     "unit_basis": "USD/kg (net leaf weight parsed from product titles)"
   },
@@ -29,19 +29,18 @@
     "region_desk": "SHANGHAI COMPOSITE DESK",
     "description": "Weighted composite benchmark across 8 Chinese tea varieties (Green, Raw & Ripe Pu-erh, Oolong, White, Black, and Scented).",
     "price_usd_kg": 201.19,
-    "price_cny_kg": 1342.46,
+    "price_cny_kg": 1340.35,
     "sample_count": 559,
     "live_components": 8,
     "total_components": 8,
     "source_status": "live_basket",
     "source_detail": "Weighted composite of 8/8 live export baskets",
     "change_1d_pct": 0.0,
-    "change_7d_pct": -1.02,
-    "change_30d_pct": -0.52,
+    "change_7d_pct": -1.35,
+    "change_30d_pct": -0.61,
     "high_52w_usd_kg": 205.45,
     "low_52w_usd_kg": 198.62,
     "sparkline_usd_kg": [
-      202.42,
       204.28,
       204.28,
       205.14,
@@ -70,6 +69,7 @@
       200.85,
       201.36,
       201.19,
+      201.19,
       201.19
     ]
   },
@@ -84,7 +84,7 @@
       "weight": 0.18,
       "description": "Pan-fired Chinese green tea benchmark. Classic springtime price anchor.",
       "price_usd_kg": 209.25,
-      "price_cny_kg": 1396.24,
+      "price_cny_kg": 1394.04,
       "sample_count": 4,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (green-tea)",
@@ -94,12 +94,11 @@
         374.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": -4.55,
-      "change_30d_pct": 0.28,
+      "change_7d_pct": -5.77,
+      "change_30d_pct": -0.22,
       "high_52w_usd_kg": 222.07,
       "low_52w_usd_kg": 202.02,
       "sparkline_usd_kg": [
-        209.72,
         212.12,
         211.88,
         211.9,
@@ -128,6 +127,7 @@
         211.91,
         207.98,
         209.25,
+        209.25,
         209.25
       ]
     },
@@ -141,7 +141,7 @@
       "weight": 0.16,
       "description": "Sun-dried Sheng Pu-erh cakes & mao cha; collector-grade aging exposure.",
       "price_usd_kg": 299.3,
-      "price_cny_kg": 1997.11,
+      "price_cny_kg": 1993.97,
       "sample_count": 235,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (raw-pu-erh-tea)",
@@ -151,12 +151,11 @@
         1500.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": 0.72,
-      "change_30d_pct": -6.97,
+      "change_7d_pct": 0.3,
+      "change_30d_pct": -6.86,
       "high_52w_usd_kg": 335.81,
       "low_52w_usd_kg": 286.13,
       "sparkline_usd_kg": [
-        321.36,
         327.22,
         329.26,
         333.37,
@@ -185,6 +184,7 @@
         289.57,
         299.05,
         299.3,
+        299.3,
         299.3
       ]
     },
@@ -198,7 +198,7 @@
       "weight": 0.13,
       "description": "Pile-fermented Shu Pu-erh; steady, earthy commodity baseline.",
       "price_usd_kg": 209.3,
-      "price_cny_kg": 1396.58,
+      "price_cny_kg": 1394.38,
       "sample_count": 145,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (ripe-pu-erh-hei-cha)",
@@ -208,12 +208,11 @@
         1848.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": -0.42,
-      "change_30d_pct": 1.18,
+      "change_7d_pct": -1.28,
+      "change_30d_pct": 2.42,
       "high_52w_usd_kg": 215.51,
       "low_52w_usd_kg": 200.62,
       "sparkline_usd_kg": [
-        204.35,
         207.03,
         204.9,
         207.74,
@@ -242,6 +241,7 @@
         210.58,
         208.24,
         209.3,
+        209.3,
         209.3
       ]
     },
@@ -255,7 +255,7 @@
       "weight": 0.13,
       "description": "Rolled Iron Goddess of Mercy oolong; floral aroma, firm spring/autumn trade.",
       "price_usd_kg": 127.54,
-      "price_cny_kg": 851.02,
+      "price_cny_kg": 849.68,
       "sample_count": 19,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (anxi-oolong-tea-tie-guan-yin)",
@@ -265,12 +265,11 @@
         600.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": 0.89,
-      "change_30d_pct": -3.82,
+      "change_7d_pct": 0.16,
+      "change_30d_pct": -3.75,
       "high_52w_usd_kg": 138.97,
       "low_52w_usd_kg": 124.8,
       "sparkline_usd_kg": [
-        132.51,
         131.74,
         131.35,
         131.15,
@@ -299,6 +298,7 @@
         129.69,
         129.08,
         127.54,
+        127.54,
         127.54
       ]
     },
@@ -312,7 +312,7 @@
       "weight": 0.11,
       "description": "Charcoal-roasted Wuyi rock oolong (Yancha); mineral-heavy luxury tier.",
       "price_usd_kg": 271.41,
-      "price_cny_kg": 1811.01,
+      "price_cny_kg": 1808.16,
       "sample_count": 27,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (wu-yi-rock-oolong-tea)",
@@ -322,12 +322,11 @@
         730.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": -1.54,
-      "change_30d_pct": 3.28,
+      "change_7d_pct": -0.34,
+      "change_30d_pct": 3.47,
       "high_52w_usd_kg": 285.19,
       "low_52w_usd_kg": 245.4,
       "sparkline_usd_kg": [
-        262.3,
         265.1,
         264.32,
         265.24,
@@ -356,6 +355,7 @@
         267.68,
         271.02,
         271.41,
+        271.41,
         271.41
       ]
     },
@@ -369,7 +369,7 @@
       "weight": 0.11,
       "description": "Hand-plucked downy white tea buds; high labor intensity per kilogram.",
       "price_usd_kg": 141.0,
-      "price_cny_kg": 940.84,
+      "price_cny_kg": 939.36,
       "sample_count": 6,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (white-tea)",
@@ -379,12 +379,11 @@
         280.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": 2.09,
-      "change_30d_pct": 4.27,
+      "change_7d_pct": 0.13,
+      "change_30d_pct": 3.55,
       "high_52w_usd_kg": 144.62,
       "low_52w_usd_kg": 127.74,
       "sparkline_usd_kg": [
-        136.17,
         136.19,
         139.82,
         137.38,
@@ -413,6 +412,7 @@
         144.62,
         143.98,
         141.0,
+        141.0,
         141.0
       ]
     },
@@ -426,7 +426,7 @@
       "weight": 0.1,
       "description": "Malted golden-bud Yunnan black tea; benchmark domestic export leaf.",
       "price_usd_kg": 166.47,
-      "price_cny_kg": 1110.79,
+      "price_cny_kg": 1109.04,
       "sample_count": 119,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (black-tea)",
@@ -436,12 +436,11 @@
         552.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": -0.6,
-      "change_30d_pct": 5.7,
+      "change_7d_pct": 0.71,
+      "change_30d_pct": 3.38,
       "high_52w_usd_kg": 170.1,
       "low_52w_usd_kg": 146.29,
       "sparkline_usd_kg": [
-        161.02,
         160.27,
         157.79,
         158.49,
@@ -470,6 +469,7 @@
         167.82,
         166.85,
         166.47,
+        166.47,
         166.47
       ]
     },
@@ -483,7 +483,7 @@
       "weight": 0.08,
       "description": "Blossom-scented green tea; seasonal summer jasmine harvest pricing.",
       "price_usd_kg": 123.0,
-      "price_cny_kg": 820.73,
+      "price_cny_kg": 819.44,
       "sample_count": 4,
       "source_status": "live_basket",
       "source_detail": "yunnansourcing.com (jasmine-green-tea)",
@@ -493,12 +493,11 @@
         164.0
       ],
       "change_1d_pct": 0.0,
-      "change_7d_pct": -3.83,
-      "change_30d_pct": 3.14,
+      "change_7d_pct": -2.92,
+      "change_30d_pct": 3.26,
       "high_52w_usd_kg": 128.88,
       "low_52w_usd_kg": 117.38,
       "sparkline_usd_kg": [
-        119.12,
         119.12,
         118.91,
         118.28,
@@ -526,6 +525,7 @@
         125.95,
         125.12,
         123.62,
+        123.0,
         123.0,
         123.0
       ]

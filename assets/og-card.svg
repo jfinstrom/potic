@@ -24,12 +24,12 @@
 
   <rect x="64" y="54" width="12" height="28" rx="2" fill="#f59e0b"/>
   <text x="88" y="75" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="2">TPOTIC.XYZ // PTIC TERMINAL // 中国茶叶综合指数</text>
-  <text id="og-date" x="1132" y="74" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">UPDATED 2026-12-30 UTC</text>
+  <text id="og-date" x="1132" y="74" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">UPDATED 2026-12-31 UTC</text>
 
   <!-- Main Heading -->
   <text x="68" y="168" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700" letter-spacing="3">PRICE OF TEA IN CHINA COMPOSITE INDEX</text>
   <text id="og-price-usd" x="68" y="256" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="84" font-weight="700">$201.19 / kg</text>
-  <text id="og-price-cny" x="68" y="302" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28">¥1,342.46 / kg CNY</text>
+  <text id="og-price-cny" x="68" y="302" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28">¥1,340.35 / kg CNY</text>
   <text id="og-delta" x="420" y="302" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700">▲ +0.00% (24H)</text>
 
   <!-- Decorative Sparkline Chart -->
